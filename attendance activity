@@ -1,0 +1,199 @@
+1. Write a C program to traverse a 2D matrix and print the values until a negative number is found. Use break statement.
+#include <stdio.h>
+
+int main() {
+    int rows, cols;
+
+    printf("Enter number of rows and columns: ");
+    scanf("%d %d", &rows, &cols);
+
+    int matrix[rows][cols];
+
+   
+    printf("Enter matrix elements:\n");
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++) {
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+
+    printf("Matrix values until a negative number is found:\n");
+
+    int found = 0;
+
+    for(int i = 0; i < rows; i++) {
+        for(int j = 0; j < cols; j++) {
+            if(matrix[i][j] < 0) {
+                found = 1;
+                break;  
+            }
+            printf("%d ", matrix[i][j]);
+        }
+
+        if(found == 1) {
+            break;  
+        }
+    }
+
+    return 0;
+}
+output:
+Enter number of rows and columns: 1 2 3
+Enter matrix elements:
+2 3 4
+Matrix values until a negative number is found:
+3 2 
+
+2. Write a C program to print the numbers from 1 to 100 but avoid printing multiples of 3 and number containing digit 5(5,15,25,35,..). Use continue in the program.
+#include <stdio.h>
+
+int main() {
+    for(int i = 1; i <= 100; i++) {
+
+        // Skip multiples of 3
+        if(i % 3 == 0) {
+            continue;
+        }
+
+        // Check if number contains digit 5
+        int temp = i;
+        int hasFive = 0;
+
+        while(temp > 0) {
+            if(temp % 10 == 5) {
+                hasFive = 1;
+                break;
+            }
+            temp /= 10;
+        }
+
+        // Skip numbers containing digit 5
+        if(hasFive) {
+            continue;
+        }
+
+        // Print valid number
+        printf("%d ", i);
+    }
+
+    return 0;
+}
+output:
+1 2 4 7 8 10 11 13 14 16 17 19 20 22 23 26 28 29 31 32 34 37 38 40 41 43 44 46 47 49 61 62 64 67 68 70 71 73 74 76 77 79 80 82 83 86 88 89 91 92 94 97 98 100 
+3. Write a C program that performs division of two user inputs and uses goto  to handle errors like division by zero or invalid input by redirecting control for re-entry.
+#include <stdio.h>
+
+int main() {
+    int a, b;
+
+start: 
+    printf("Enter two integers (a b): ");
+
+    if (scanf("%d %d", &a, &b) != 2) {
+        printf("Invalid input! Please enter integers only.\n");
+
+        while(getchar() != '\n');
+
+        goto start;
+    }
+
+    if (b == 0) {
+        printf("Error: Division by zero is not allowed.\n");
+        goto start;
+    }
+
+    float result = (float)a / b;
+    printf("Result = %.2f\n", result);
+
+    return 0;
+}
+output:
+Enter two integers (a b): 15 5
+Result = 3.00
+4. Write a C program for a number guessing game where the loop continues for wrong guesses, breaks on a correct guess, and exits the program using return if the user enters -1.
+#include <stdio.h>
+
+int main() {
+    int secret = 7;  
+    int guess;
+
+    printf("Number Guessing Game!\n");
+    printf("Guess the number between 1 and 10\n");
+    printf("Enter -1 to exit\n");
+
+    while(1) {
+        printf("Enter your guess: ");
+        scanf("%d", &guess);
+
+       
+        if(guess == -1) {
+            printf("You exited the game.\n");
+            return 0;
+        }
+
+        \
+        if(guess == secret) {
+            printf("Congratulations! You guessed correctly.\n");
+            break;
+        }
+
+        
+        if(guess < secret) {
+            printf("Too low! Try again.\n");
+        } else {
+            printf("Too high! Try again.\n");
+        }
+    }
+
+    printf("Game Over.\n");
+    return 0;
+}
+output:
+Number Guessing Game!
+Guess the number between 1 and 10
+Enter -1 to exit
+Enter your guess: 5
+Too low! Try again.
+Enter your guess: 8
+Too high! Try again.
+Enter your guess: 7
+Congratulations! You guessed correctly.
+Game Over.
+5. Write a C program that iterates through an array and, within a loop, uses continue  to skip negative elements, break when a zero is encountered, and return to exit the program if an element greater than 100 is found, then print the resulting behavior for the array {10, -5, 20, 0, 150, 30}.
+#include <stdio.h>
+
+int main() {
+    int arr[] = {10, -5, 20, 0, 150, 30};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    printf("Processing array elements:\n");
+
+    for(int i = 0; i < n; i++) {
+
+        
+        if(arr[i] > 100) {
+            printf("Element %d is greater than 100. Exiting program.\n", arr[i]);
+            return 0;
+        }
+
+        
+        if(arr[i] < 0) {
+            continue;
+        }
+
+        
+        if(arr[i] == 0) {
+            printf("Zero encountered. Stopping loop.\n");
+            break;
+        }
+
+        printf("%d ", arr[i]);
+    }
+
+    return 0;
+}
+output:
+Processing array elements:
+10 20 Zero encountered. Stopping loop.
+
+
